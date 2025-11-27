@@ -18,7 +18,7 @@ class Commande extends Model
     {
         return $this->belongsTo(User::class);
     }
-    public function lignecom()
+    public function lignecoms()
     {
         return $this->hasMany(LigneCom::class)->withPivot('quantity')->withTimestamps();
     }

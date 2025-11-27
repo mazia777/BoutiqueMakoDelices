@@ -54,4 +54,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Commande::class);
     }
+
+    public function products()
+    {
+        return $this->belongsToMany(Product::class, 'panier', 'user_id', 'product_id')
+        ->withPivot('quantity')
+        ->withTimestamps();
+    }
 }

@@ -30,5 +30,12 @@ class Product extends Model
     {
         return $this->hasMany(LigneCom::class);
     }
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'panier', 'product_id', 'user_id')
+        ->withPivot('quantity')
+        ->withTimestamps();
+
+    }
 }
 
