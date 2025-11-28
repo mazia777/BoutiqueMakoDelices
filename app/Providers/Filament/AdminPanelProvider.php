@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandLogo('path/to/logo.png')
+            ->brandName('Mako Délices')
             ->colors([
                 'primary' => Color::Amber,
             ])

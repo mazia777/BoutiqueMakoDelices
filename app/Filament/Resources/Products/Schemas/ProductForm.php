@@ -19,7 +19,9 @@ class ProductForm
                 Textarea::make('designation')
                     ->columnSpanFull(),
                 FileUpload::make('image')
-                    ->image(),
+                    ->image()
+                    ->disk('public')          // obligatoire
+                    ->directory('products'),  // optionnel mais propr  ,
                 TextInput::make('price')
                     ->required()
                     ->numeric()

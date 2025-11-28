@@ -19,10 +19,15 @@ class ProductsTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
-                ImageColumn::make('image'),
+                ImageColumn::make('image')
+                    ->label('Image')
+                    ->disk('public')        // ou autre disk
+                    ->imageSize(80),
+                    
                 TextColumn::make('price')
                     ->money()
                     ->sortable(),
+                    
                 IconColumn::make('new')
                     ->boolean(),
                 TextColumn::make('category_id')
